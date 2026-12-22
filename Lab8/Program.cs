@@ -16,17 +16,18 @@ for (int i = 0; i < N; i++)
     amounts.Add(rnd.Next(1, 10_000));
 }
 
+// 2. Список уникальных покупателей
 var sw = Stopwatch.StartNew();
-var unique = new List<string>();
+var unique = new HashSet<string>();
 
 for (int i = 0; i < buyers.Count; i++)
 {
-    if (!unique.Contains(buyers[i]))
-        unique.Add(buyers[i]);
+    unique.Add(buyers[i]);
 }
 
 Console.WriteLine($"Уникальных покупателей: {unique.Count}  ({sw.ElapsedMilliseconds} мс)");
 
+// 3. Текстовый отчёт
 sw.Restart();
 
 var report = new StringBuilder();
@@ -41,6 +42,7 @@ for (int i = 0; i < buyers.Count; i++)
 
 Console.WriteLine($"Отчёт: {report.Length} символов  ({sw.ElapsedMilliseconds} мс)");
 
+// 4. Сортировка сумм
 sw.Restart();
 var sorted = new List<int>(amounts);
 
@@ -55,6 +57,7 @@ for (int i = 0; i < sorted.Count - 1; i++)
 
 Console.WriteLine($"Медианная сумма: {sorted[sorted.Count / 2]}  ({sw.ElapsedMilliseconds} мс)");
 
+// 5. Сумма покупок каждого покупателя
 sw.Restart();
 var totals = new List<(string Buyer, long Total)>();
 
